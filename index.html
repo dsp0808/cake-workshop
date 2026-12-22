@@ -405,7 +405,8 @@ let c=start?'#b93759':'#b77449',w=start?136:116,h=start?35:28
 let icon=start?'<path d="M-76-11Q-76-15-72-13L-54-2Q-51 0-54 2L-72 13Q-76 15-76 11Z" fill="#fff9e7"/>':repeat(4,i=>'<rect x="'+(-70+12*(i%2))+'" y="'+(-10+12*Math.floor(i/2))+'" width="9" height="9" rx="3" fill="#b86645"/>')
 return group(276,y,'<g class="btn" id="'+id+'"><g class="lift"><rect x="'+(-w-3)+'" y="'+(-h+2)+'" width="'+(w*2+6)+'" height="'+(h*2+6)+'" rx="'+(h+3)+'" fill="'+c+'"/><rect x="'+(-w)+'" y="'+(-h)+'" width="'+(w*2)+'" height="'+(h*2)+'" rx="'+h+'" fill="'+url(start?'roseJam':'paper')+'" stroke="#fffae4" stroke-width="5"/><rect x="'+(-w+7)+'" y="'+(-h+7)+'" width="'+(w*2-14)+'" height="'+(h*2-14)+'" rx="'+(h-7)+'" fill="none" stroke="'+(start?'#fff0c7':'#e6a77d')+'" stroke-width="1.5" stroke-dasharray="4 5"/>'+icon+label(21,9,start?28:23,txt,start?'white':'#934b37')+'</g></g>')
 }
-return '<g pointer-events="none">'+petals+'</g>'+'<g id="brand">'+lettering()+'</g><g id="actions">'+pill('start',395,'开始游戏',true)+pill('choose',490,'选择关卡',false)+'</g>'
+const guide=group(276,578,'<g pointer-events="none"><rect x="-199" y="-25" width="398" height="50" rx="25" fill="#fff9e9" stroke="#d99668" stroke-width="2"/><g transform="translate(-167 0) rotate(-20)" fill="none" stroke="#c44a55" stroke-width="3.2" stroke-linecap="round"><circle cx="-8" cy="-7" r="5"/><circle cx="-8" cy="7" r="5"/><path d="M-4-4L13 9M-4 4L13-9"/></g>'+label(15,7,20,'点击或划断绳子，按盘中图案叠蛋糕','#804031')+'</g>')
+return '<g pointer-events="none">'+petals+'</g>'+'<g id="brand">'+lettering()+'</g><g id="actions">'+pill('start',395,'开始游戏',true)+pill('choose',490,'选择关卡',false)+guide+'</g>'
 }
 function fitArt(){
 // Use the entire visible SVG viewport, including the space outside the playfield.
@@ -430,7 +431,7 @@ place('audioToggle',left+w-65*zoom,top+54*zoom,zoom,0,0)
 if(!$('brand'))return
 const center=left+w*.245
 place('brand',portrait?550:center,portrait?top+h*.14:top+h*.31,portrait?Math.min(1.8,h/780):Math.min(1.16,w/1100),276,214)
-place('actions',portrait?550:center,portrait?top+h*.816:top+h*.615,portrait?Math.min(2.1,h/785):1,276,441)
+place('actions',portrait?550:center,portrait?top+h*.747:top+h*.615,portrait?Math.min(2.1,h/785):1,276,441)
 }
 window.addEventListener('resize',fitArt)
 new ResizeObserver(fitArt).observe(svg)
